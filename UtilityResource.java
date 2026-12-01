@@ -1,5 +1,5 @@
 
-abstract public class UtilityResource {
+public abstract class UtilityResource {
     protected String id;
     protected String sourceType;
     private double availableUnits;
