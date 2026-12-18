@@ -5,17 +5,15 @@ public abstract class UtilityResource {
     private double availableUnits;
     private double maxCapasity;
 
-    public void setUnits(double availableUnits){
+    public void setUnits(double availableUnits) throws InvalidDataException{
         if((availableUnits<0) || (availableUnits>maxCapasity)){
-            System.out.println("Invalid Unit!");
-            return ;
+            throw new InvalidDataException("Invalid Available Units!");
         }
         this.availableUnits=availableUnits;
     }
-    public void setCapasity(double maxCapasity){
+    public void setCapasity(double maxCapasity) throws InvalidDataException{
         if(maxCapasity<0){
-            System.out.println("Invalid Capasity!");
-            return ;
+            throw new InvalidDataException("Invalid Capasity!");
         }
         this.maxCapasity=maxCapasity;
     }
@@ -30,18 +28,23 @@ public abstract class UtilityResource {
         return sourceType;
     }
 
-    UtilityResource(String id, String sourceType, double availableUnits, double maxCapasity){
+    UtilityResource (String id, String sourceType, double availableUnits, double maxCapasity)
+    throws InvalidDataException{
         this.id=id;
         this.sourceType=sourceType;
         setCapasity(maxCapasity);
         setUnits(availableUnits);
     }
-    public void consumeUnits(double amount){
-        if(amount<0 || amount>availableUnits){
-            System.out.println("Invalid Amount!");
-            return ;
+    public void consumeUnits(double amount)throws InvalidDataException, SupplyDeficitException{
+        if(amount<0){
+            throw new InvalidDataException("Invalid Available Units!");
+        }
+        if(amount>availableUnits){
+             throw new SupplyDeficitException("Invalid Available Units!", amount-availableUnits);
         }
         setUnits(availableUnits-amount);
     }
+    
     public abstract String getResourceType();
+    public abstract void displayStatus();
 }
