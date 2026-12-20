@@ -5,13 +5,13 @@ public class GridGuardApp {
         Scanner sc = new Scanner(System.in);
         System.out.println("=== Welcome to GridGuard: Daily Energy Rationing Planner ===");
         try {
-            System.out.print("Enter today's Imported Power units (max 500): ");
+            System.out.print("Enter today's Imported Power MWh (max 500): ");
             double imported=sc.nextDouble();
-            System.out.print("Enter today's Nuclear Power units (max 500): ");
+            System.out.print("Enter today's Nuclear Power MWh (max 500): ");
             double nuclear= sc.nextDouble();
-            System.out.print("Enter today's Solar Power units (max 500): ");
+            System.out.print("Enter today's Solar Power MWh (max 500): ");
             double solar =sc.nextDouble();
-            System.out.print("Enter today's Gas Power units (max 500): ");
+            System.out.print("Enter today's Gas Power MWh (max 500): ");
             double gas=sc.nextDouble();
 
             UtilityResource s1=new PowerGrid("P1", "Imported", imported,

@@ -8,7 +8,7 @@ public interface RationingPolicy {
     class PriortyRationingPolicy implements RationingPolicy{
         @Override
         public String getPolicyName(){
-            return "Priorty-1 Loss Minimization";
+            return "Priorty Percentage Distribution (45%, 30%, 18%, 7%)";
         }
         @Override
         public double allocateSector(double remaining, SectorDemand sector)
