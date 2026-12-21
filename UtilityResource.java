@@ -44,6 +44,15 @@ public abstract class UtilityResource {
         }
         setUnits(availableUnits-amount);
     }
+
+    public void consumeUnits(double amount, String sectorName)
+        throws InvalidDataException, SupplyDeficitException {
+    if (amount > availableUnits) {
+        throw new SupplyDeficitException(
+            "Insufficient units for " + sectorName + "!", amount - availableUnits);
+    }
+    consumeUnits(amount);
+}
     
     public abstract String getResourceType();
     public abstract void displayStatus();
