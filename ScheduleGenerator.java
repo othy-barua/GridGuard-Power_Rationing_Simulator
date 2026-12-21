@@ -5,7 +5,7 @@ public class ScheduleGenerator {
 
     ScheduleGenerator(RationingPolicy policy) { this.policy = policy; }
 
-    private double showOneSector(double remaining, SectorDemand s) {
+    public double showOneSector(double remaining, SectorDemand s) {
         try {
             double got = policy.allocateSector(remaining, s);
             int on = (int) ((got / s.getEnergy()) * s.getActiveHours());
