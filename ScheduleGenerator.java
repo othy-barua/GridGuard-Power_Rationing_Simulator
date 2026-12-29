@@ -11,7 +11,7 @@ public class ScheduleGenerator {
             int on = (int) ((got / s.getEnergy()) * s.getActiveHours());
             int off = s.getActiveHours() - on;
             int cut = s.startHour + on;
-           System.out.println("\nSector Name: " + s.sectorName+ "\nPriorty: " + s.getPriorty()+
+           System.out.println("\nSector Name: " + s.sectorName +
             "\nRequired Energy: " + s.getEnergy()+ " MWh\nAllocated Energy: " + got+ 
             " MWh\nActive Hours: " + on + " hours ON, " + off + " hours Load Shedding"+
              "\nSchedule: " + s.startHour + ":00 - " + cut + ":00 ON | "+ cut + ":00 - " +
@@ -19,8 +19,8 @@ public class ScheduleGenerator {
             return remaining - got;
         }
          catch (SupplyDeficitException e) {
-            System.out.println("\nSector Name: " + s.sectorName+ "\nPriorty: " +
-             s.getPriorty()+ "\nStatus: " + e.getMessage()+ "\nShortfall: " + e.shortfall+
+            System.out.println("\nSector Name: " + s.sectorName
+             + "\nStatus: " + e.getMessage()+ "\nShortfall: " + e.shortfall+
              " MWh\nSchedule: " + s.startHour + ":00 - " + s.endHour + ":00 Load Shedding");
             return 0;
         }
