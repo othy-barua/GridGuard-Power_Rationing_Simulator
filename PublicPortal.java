@@ -30,16 +30,16 @@ public class PublicPortal {
                 System.out.print("\n1. Hospitals\n2. Industry\n3. Residential\n4. Daytime Shops\nSelect Sector: ");
                 int sec = sc.nextInt();
                 if (sec == 1) {
-                     System.out.println("Policy: Hospitals receive 45% of today's total available energy.");
+                     System.out.println("Policy: Hospitals receive 18% of today's total available energy.");
                 }
                 else if (sec == 2){
-                    System.out.println("Policy: Industry receives 30% of today's total available energy.");
+                    System.out.println("Policy: Industry receives 26% of today's total available energy.");
                 }  
                 else if (sec == 3) {
-                    System.out.println("Policy: Residential receives 18% of today's total available energy.");
+                    System.out.println("Policy: Residential receives 35% of today's total available energy.");
                 }
                 else if (sec == 4) {
-                    System.out.println("Policy: Daytime Shops receive 7% of today's total available energy.");
+                    System.out.println("Policy: Daytime Shops receive 21% of today's total available energy.");
                 }
                 else {
                     System.out.println("Invalid sector!");
