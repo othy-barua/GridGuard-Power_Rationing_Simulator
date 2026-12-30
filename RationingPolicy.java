@@ -15,7 +15,7 @@ class PriortyRationingPolicy implements RationingPolicy {
     public double allocateSector(double totalAvailable, SectorDemand sector)
             throws SupplyDeficitException {
         if (totalAvailable <= 0) {
-            throw new SupplyDeficitException("No Energy available today!", sector.getEnergy());
+            throw new SupplyDeficitException("No Energy available this month!", sector.getEnergy());
         }
 
         double share;

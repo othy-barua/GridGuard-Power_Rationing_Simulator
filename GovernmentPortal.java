@@ -15,10 +15,10 @@ public class GovernmentPortal {
             System.out.println("Access Denied! Invalid Government ID.");
             return;
         }
-        System.out.println("Access Granted!");
+        System.out.println("\nAccess Granted!");
         while (true) {
             System.out.print("\n=== GOVERNMENT PANEL ==="
-                    + "\n1. Enter Today's Supply & Generate Plan"
+                    + "\n1. Enter This Month's Supply & Generate Plan"
                     + "\n2. View Stored Reserve / Shortage"
                     + "\n3. View Power & Gas Source Status"
                     + "\n4. View Citizen Complaints"
@@ -28,19 +28,23 @@ public class GovernmentPortal {
 
             if (choice == 1) {
                 try {
-                    System.out.print("Imported Power (MWh, max 500): ");
+                    System.out.print("Imported Power (MWh, max 15000): ");
                     double imported = sc.nextDouble();
-                    System.out.print("Nuclear Power (MWh, max 500): ");
+                    System.out.print("Nuclear Power (MWh, max 15000): ");
                     double nuclear = sc.nextDouble();
-                    System.out.print("Solar Power (MWh, max 500): ");
+                    System.out.print("Solar Power (MWh, max 15000): ");
                     double solar = sc.nextDouble();
-                    System.out.print("Gas Power (MWh, max 500): ");
+                    System.out.print("Gas Power (MWh, max 15000): ");
                     double gas = sc.nextDouble();
 
-                    s1 = new PowerGrid("P1", "Imported", imported, 500, "Grid 1");
-                    s2 = new PowerGrid("P2", "Nuclear", nuclear, 500, "Grid 2");
-                    s3 = new PowerGrid("P3", "Solar", solar, 500, "Grid 3");
-                    s4 = new GasSupply("G1", "Gas", gas, 500, "Gas Line 1");
+                    s1 = new PowerGrid("P1", "Imported", imported, 15000,
+                     "Grid 1");
+                    s2 = new PowerGrid("P2", "Nuclear", nuclear, 15000,
+                     "Grid 2");
+                    s3 = new PowerGrid("P3", "Solar", solar, 15000,
+                     "Grid 3");
+                    s4 = new GasSupply("G1", "Gas", gas, 15000,
+                     "Gas Line 1");
 
                     lastAvail = s1.getUnits() + s2.getUnits() + s3.getUnits() + s4.getUnits();
                     gen.generatePlan(s1, s2, s3, s4, d1, d2, d3, d4);
@@ -51,7 +55,7 @@ public class GovernmentPortal {
             } 
             else if (choice == 2) {
                 if (s1 == null) {
-                    System.out.println("No supply entered yet today.");
+                    System.out.println("No supply entered yet this month.");
                 } 
                 else if (lastAvail >= reqTotal) {
                     System.out.println("Total Available: " + lastAvail + " MWh"
@@ -61,12 +65,12 @@ public class GovernmentPortal {
                 else {
                     System.out.println("Total Available: " + lastAvail + " MWh"
                             + "\nTotal Required: " + reqTotal + " MWh"
-                            + "\nToday's Shortage: " + (reqTotal - lastAvail) + " MWh");
+                            + "\nThis Month's Shortage: " + (reqTotal - lastAvail) + " MWh");
                 }
             } 
             else if (choice == 3) {
                 if (s1 == null) {
-                    System.out.println("No supply entered yet today.");
+                    System.out.println("No supply entered yet this month.");
                 } 
                 else {
                     s1.displayStatus();

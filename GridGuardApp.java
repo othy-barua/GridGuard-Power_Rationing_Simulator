@@ -4,13 +4,13 @@ public class GridGuardApp {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         try {
-            SectorDemand d1 = new SectorDemand("Hospitals", 100, 
+            SectorDemand d1 = new SectorDemand("Hospitals", 3000, 
             1, 0, 24);
-            SectorDemand d2 = new SectorDemand("Industry", 150, 
+            SectorDemand d2 = new SectorDemand("Industry", 4500, 
             2, 0, 24);
-            SectorDemand d3 = new SectorDemand("Residential", 200, 
+            SectorDemand d3 = new SectorDemand("Residential", 6000, 
             3, 0, 24);
-            SectorDemand d4 = new SectorDemand("Daytime Shops", 120, 
+            SectorDemand d4 = new SectorDemand("Daytime Shops", 2400, 
             4, 8, 20);
 
             RationingPolicy policy = new PriortyRationingPolicy();

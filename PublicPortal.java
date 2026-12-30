@@ -14,7 +14,7 @@ public class PublicPortal {
             int choice = sc.nextInt();
             if (choice == 1) {
                 if (gov.s1 == null) {
-                    System.out.println("Today's supply has not been updated yet.");
+                    System.out.println("This month's supply has not been updated yet.");
                 } 
                 else {
                     System.out.print("\n1. Hospitals\n2. Industry\n3. Residential\n4. Daytime Shops\nSelect Sector: ");
@@ -30,16 +30,17 @@ public class PublicPortal {
                 System.out.print("\n1. Hospitals\n2. Industry\n3. Residential\n4. Daytime Shops\nSelect Sector: ");
                 int sec = sc.nextInt();
                 if (sec == 1) {
-                     System.out.println("Policy: Hospitals receive 22% of today's total available energy.");
+                     System.out.println("Policy: Hospitals receive 22% of this month's total available energy.");
                 }
                 else if (sec == 2){
-                    System.out.println("Policy: Industry receives 32% of today's total available energy.");
+                    System.out.println("Policy: Industry receives 32% of this month's total available energy.");
                 }  
                 else if (sec == 3) {
-                    System.out.println("Policy: Residential receives 35% of today's total available energy.");
+                    System.out.println("Policy: Residential receives 35% of this month's total available energy.");
                 }
                 else if (sec == 4) {
-                    System.out.println("Policy: Daytime Shops receive 11% of today's total available energy.");
+                    System.out.println("Policy: Daytime Shops receive 11% of this month's total available energy."
+                    +"\nAll daytime-only shops close after 8:00 PM (20:00).");
                 }
                 else {
                     System.out.println("Invalid sector!");
@@ -53,22 +54,25 @@ public class PublicPortal {
                 String issue = sc.nextLine();
                 cm.saveComplaint(area, issue);
             } 
-            else if (choice == 4) {
-                try {
-                    System.out.print("\n1. Hospitals\n2. Industry\n3. Residential\n4. Daytime Shops\nSelect Sector: ");
-                    int sec = sc.nextInt();
-                    System.out.print("Enter hours used per day (1-24): ");
-                    double hrs = sc.nextDouble();
-                    if (sec == 1) d1.printMonthlyBill(hrs);
-                    else if (sec == 2) d2.printMonthlyBill(hrs);
-                    else if (sec == 3) d3.printMonthlyBill(hrs);
-                    else if (sec == 4) d4.printMonthlyBill(hrs);
-                    else System.out.println("Invalid sector!");
+           else if (choice == 4) {
+                if (gov.s1 == null) {
+                    System.out.println("This month's supply has not been updated yet.");
                 } 
-                catch (InvalidDataException e) {
-                    System.out.println("Invalid Input: " + e.getMessage());
+                else {
+                    try {
+                        System.out.print("\n1. Hospitals\n2. Industry\n3. Residential\n4. Daytime Shops\nSelect Sector: ");
+                        int sec = sc.nextInt();
+                        if (sec == 1) d1.printMonthlyBill(gen.getDailyOnHours(gov.lastAvail, d1));
+                        else if (sec == 2) d2.printMonthlyBill(gen.getDailyOnHours(gov.lastAvail, d2));
+                        else if (sec == 3) d3.printMonthlyBill(gen.getDailyOnHours(gov.lastAvail, d3));
+                        else if (sec == 4) d4.printMonthlyBill(gen.getDailyOnHours(gov.lastAvail, d4));
+                        else System.out.println("Invalid sector!");
+                    } 
+                    catch (InvalidDataException e) {
+                        System.out.println("Invalid Input: " + e.getMessage());
+                    }
                 }
-            } 
+            }
             else if (choice == 5) {
                 break;
             } 
